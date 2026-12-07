@@ -92,18 +92,18 @@ async function main() {
   console.log('users inserted:', userDocs.length);
 
   await db.collection('placement_companies').deleteMany({});
-  await db.collection('placement_companies').insertMany(companySeed.map((c) => ({ ...c, created_at: now })));
+  await db.collection('placement_companies').insertMany(companySeed.map(({ id, ...rest }) => ({ _id: id, ...rest, created_at: now })));
   console.log('companies inserted:', companySeed.length);
 
   await db.collection('campus_applications').deleteMany({});
   await db.collection('campus_applications').insertMany(
-    campus.map((a) => ({ ...a, applied_at: now, updated_at: now })),
+    campus.map(({ id, ...rest }) => ({ _id: id, ...rest, applied_at: now, updated_at: now })),
   );
   console.log('campus applications inserted:', campus.length);
 
   await db.collection('off_campus_applications').deleteMany({});
   await db.collection('off_campus_applications').insertMany(
-    offcampus.map((o) => ({ ...o, notes: '', applied_at: now, updated_at: now })),
+    offcampus.map(({ id, ...rest }) => ({ _id: id, ...rest, notes: '', applied_at: now, updated_at: now })),
   );
   console.log('off-campus applications inserted:', offcampus.length);
 

@@ -24,17 +24,19 @@
 - Student identity: **college email + password** is the authoritative key (USN replaced); optional registration number displayed where useful.
 - Registration fields: name, email, phone, course, branch, section, CGPA. Anyone who signs up is automatically a student; staff roles only via seeded/DB-created accounts.
 - Branch options normalized to Indian college standards; phone validation is 10-digit Indian mobile.
-- Business rules enforced at the data layer:
+- Business rules enforced at the data layer, all verified against Atlas:
   - **Two-offer ceiling**: max 2 accepted on-campus offers; further applications blocked after that.
   - **Upward-only tiers**: Mass Recruiter (1) / Core (2) / Dream (3); holding a tier-2 offer blocks tier-1 applications, higher tiers stay open.
-- Application pipeline: Applied → Shortlisted → Selected → Offer Received → Offer Accepted/Rejected; admin moves statuses and attaches offer-letter links; placement status auto-updates on offer acceptance.
-- Role account map: `principal@college.edu` = read-only management; `bajethaparthik030330@gmail.com` = placement admin (full control). Seeded companies include Infosys, Wipro, Siemens, L&T, Google, Microsoft.
-- Demo/seed credentials: student `priya.reddy@college.edu` / `Student@123`; admin `admin@placement.edu` / `Admin@123`.
-- Build and type checks must pass after refactors.
+  - Duplicate applications blocked; CGPA eligibility cutoff enforced (e.g., Google 8.5).
+- Application pipeline: Applied → Shortlisted → Selected → Offer Received → Offer Accepted/Rejected; admin moves statuses and attaches offer-letter links; placement status auto-updates to "Placed" on offer acceptance (verified).
+- **MongoDB Atlas migration complete**: all collections (users ~11 accounts, placement_companies (6: Infosys, Wipro, Siemens, L&T, Google, Microsoft), campus_applications, off_campus_applications) live in the `placement` database; auth rebuilt on MongoDB, same emails/passwords/roles; Supabase fully removed. Passwords stored securely.
+- Document id convention: seed uses the UUID as the actual document id (plain `id` field caused Mongoose to generate its own `_id` and broke drive lookup — fixed).
+- Role account map: `principal@college.edu` = read-only management; `bajethaparthik030330@gmail.com` / `Parthik3011@` = placement admin (full control). Demo student: `priya.reddy@college.edu` / `Student@123`.
+- Build and type checks must pass after refactors; production build currently passes.
+- User advised to rotate the Atlas DB password before real deployment (it was exposed in chat); fine for class demo.
 
 ## Open questions & assumptions
 
-- **MongoDB Atlas migration in progress (explicit user priority)**: entire DB (accounts, companies, applications) to be moved from Supabase to Atlas; auth will be rebuilt on MongoDB with same emails/passwords/roles. Waiting on user to supply the Atlas connection string (with credentials filled in) and to enable Network Access 0.0.0.0/0. Until then, app still runs on Supabase.
-- Data-layer enforcement of email uniqueness unverified until migration lands.
+- Email uniqueness enforcement now handled by MongoDB layer, but unverified under concurrent writes.
 - Management vs admin access boundaries minimally specified (management = read-only analytics/records).
 - Internationalization scope beyond the Hindi tagline unconfirmed.

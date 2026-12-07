@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { fetchCampusApps, fetchCompanies, fetchStudents, friendlyError } from '../../lib/data';
 import { api } from '../../lib/api';
+import { useAuth } from '../../lib/auth';
 import { Alert, Badge, Button, Card, EmptyState, Field, Modal, PageHeader, inputClass } from '../ui';
 import { TierBadge } from '../charts';
 import { statusStyle } from '../../lib/utils';
@@ -11,6 +12,7 @@ import { FileText, Mailbox, Upload } from 'lucide-react';
 const OFFER_STATUSES = ['selected', 'offer_received', 'accepted'];
 
 export function StatusAndOffers() {
+  const { session } = useAuth();
   const [apps, setApps] = useState<CampusApplication[]>([]);
   const [companies, setCompanies] = useState<Company[]>([]);
   const [students, setStudents] = useState<Student[]>([]);
