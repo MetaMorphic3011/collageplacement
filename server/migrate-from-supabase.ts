@@ -28,7 +28,7 @@ const staff = [
   { id: '8a5fc872-940f-441a-9b3c-239df6a8a21e', email: 'bajethaparthik030330@gmail.com', full_name: 'Parthik Bajetha', role: 'placement_admin' },
 ];
 
-const companies = [
+const companySeed = [
   { id: '7f9f5a4c-3f0e-46be-b4c0-79f2a12833c7', company_name: 'Infosys', tier: 'mass', job_role: 'Systems Engineer', job_description: 'Entry-level software engineer roles across service lines. 2-year service agreement.', eligibility_cgpa: 6.5, drive_date: '2026-12-05', is_active: true, created_by: '16ab4868-172c-4f2c-806b-daa5c2dfa77b' },
   { id: 'cede3454-1406-4597-8c96-485a302357ec', company_name: 'Wipro', tier: 'mass', job_role: 'Project Engineer', job_description: 'Cloud and infrastructure services hiring. Group discussion plus two technical rounds.', eligibility_cgpa: 6, drive_date: '2026-12-08', is_active: true, created_by: '16ab4868-172c-4f2c-806b-daa5c2dfa77b' },
   { id: '04e2e376-d663-41ce-8f1d-703dcb340ce8', company_name: 'Siemens', tier: 'core', job_role: 'Graduate Engineer Trainee', job_description: 'Industrial automation and embedded systems development for manufacturing clients.', eligibility_cgpa: 7.5, drive_date: '2026-12-18', is_active: true, created_by: '16ab4868-172c-4f2c-806b-daa5c2dfa77b' },
@@ -92,8 +92,8 @@ async function main() {
   console.log('users inserted:', userDocs.length);
 
   await db.collection('placement_companies').deleteMany({});
-  await db.collection('placement_companies').insertMany(companies.map((c) => ({ ...c, created_at: now })));
-  console.log('companies inserted:', companies.length);
+  await db.collection('placement_companies').insertMany(companySeed.map((c) => ({ ...c, created_at: now })));
+  console.log('companies inserted:', companySeed.length);
 
   await db.collection('campus_applications').deleteMany({});
   await db.collection('campus_applications').insertMany(
